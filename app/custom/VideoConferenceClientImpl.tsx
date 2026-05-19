@@ -179,12 +179,10 @@ export function VideoConferenceClientImpl(props: {
         <KeyboardShortcuts />
 
         {layoutMode === 'adaptive' ? (
-          <>
-            <VideoConference
-              chatMessageFormatter={formatChatMessageLinks}
-              SettingsComponent={SettingsMenu}
-            />
-          </>
+          <VideoConference
+            chatMessageFormatter={formatChatMessageLinks}
+            SettingsComponent={SettingsMenu}
+          />
         ) : (
           <CustomParticipantsConference
             layoutMode={layoutMode}
