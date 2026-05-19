@@ -1,0 +1,166 @@
+﻿
+node_modules\@livekit\components-react\src\components\index.ts:11:export * 
+from './layout/LayoutContextProvider';
+node_modules\@livekit\components-react\src\context\index.ts:2:export type { 
+LayoutContextType } from './layout-context';
+node_modules\@livekit\components-react\src\context\index.ts:4:  LayoutContext,
+node_modules\@livekit\components-react\src\context\index.ts:5:  
+useCreateLayoutContext,
+node_modules\@livekit\components-react\src\context\index.ts:6:  
+useEnsureCreateLayoutContext,
+node_modules\@livekit\components-react\src\context\index.ts:7:  
+useEnsureLayoutContext,
+node_modules\@livekit\components-react\src\context\index.ts:8:  
+useLayoutContext,
+node_modules\@livekit\components-react\src\context\index.ts:9:  
+useMaybeLayoutContext,
+node_modules\@livekit\components-react\src\context\layout-context.ts:9:export 
+type LayoutContextType = {
+node_modules\@livekit\components-react\src\context\layout-context.ts:15:export 
+const LayoutContext = React.createContext<LayoutContextType | 
+undefined>(undefined);
+node_modules\@livekit\components-react\src\context\layout-context.ts:22:export 
+function useLayoutContext(): LayoutContextType {
+node_modules\@livekit\components-react\src\context\layout-context.ts:23:  
+const layoutContext = React.useContext(LayoutContext);
+node_modules\@livekit\components-react\src\context\layout-context.ts:24:  if 
+(!layoutContext) {
+node_modules\@livekit\components-react\src\context\layout-context.ts:25:    
+throw Error('Tried to access LayoutContext context outside a 
+LayoutContextProvider provider.');
+node_modules\@livekit\components-react\src\context\layout-context.ts:27:  
+return layoutContext;
+node_modules\@livekit\components-react\src\context\layout-context.ts:32: * If 
+not inside a `LayoutContext` and no layout context is provided, an error is 
+thrown.
+node_modules\@livekit\components-react\src\context\layout-context.ts:35:export 
+function useEnsureLayoutContext(layoutContext?: LayoutContextType) {
+node_modules\@livekit\components-react\src\context\layout-context.ts:36:  
+const layout = useMaybeLayoutContext();
+node_modules\@livekit\components-react\src\context\layout-context.ts:37:  
+layoutContext ??= layout;
+node_modules\@livekit\components-react\src\context\layout-context.ts:38:  if 
+(!layoutContext) {
+node_modules\@livekit\components-react\src\context\layout-context.ts:39:    
+throw Error('Tried to access LayoutContext context outside a 
+LayoutContextProvider provider.');
+node_modules\@livekit\components-react\src\context\layout-context.ts:41:  
+return layoutContext;
+node_modules\@livekit\components-react\src\context\layout-context.ts:45:export 
+function useCreateLayoutContext(): LayoutContextType {
+node_modules\@livekit\components-react\src\context\layout-context.ts:55:export 
+function useEnsureCreateLayoutContext(layoutContext?: LayoutContextType): 
+LayoutContextType {
+node_modules\@livekit\components-react\src\context\layout-context.ts:59:    
+layoutContext ?? {
+node_modules\@livekit\components-react\src\context\layout-context.ts:67: * 
+Returns a layout context from the `LayoutContext` if it exists, otherwise 
+`undefined`.
+node_modules\@livekit\components-react\src\context\layout-context.ts:70:export 
+function useMaybeLayoutContext(): LayoutContextType | undefined {
+node_modules\@livekit\components-react\src\context\layout-context.ts:71:  
+return React.useContext(LayoutContext);
+node_modules\@livekit\components-react\src\hooks\useChatToggle.ts:2:import { 
+useLayoutContext } from '../context';
+node_modules\@livekit\components-react\src\hooks\useChatToggle.ts:14: * 
+Depends on the `LayoutContext` to work properly.
+node_modules\@livekit\components-react\src\hooks\useChatToggle.ts:19:  const { 
+dispatch, state } = useLayoutContext().widget;
+node_modules\@livekit\components-react\src\hooks\useClearPinButton.ts:3:import 
+{ useLayoutContext } from '../context';
+node_modules\@livekit\components-react\src\hooks\useClearPinButton.ts:10: * to 
+signal the `LayoutContext` that the tile in focus should be cleared.
+node_modules\@livekit\components-react\src\hooks\useClearPinButton.ts:14:  
+const { state, dispatch } = useLayoutContext().pin;
+node_modules\@livekit\components-react\src\hooks\useFocusToggle.ts:3:import { 
+useEnsureTrackRef, useMaybeLayoutContext } from '../context';
+node_modules\@livekit\components-react\src\hooks\useFocusToggle.ts:27:  const 
+layoutContext = useMaybeLayoutContext();
+node_modules\@livekit\components-react\src\hooks\useFocusToggle.ts:31:    
+return isTrackReferencePinned(trackReference, layoutContext?.pin.state);
+node_modules\@livekit\components-react\src\hooks\useFocusToggle.ts:32:  }, 
+[trackReference, layoutContext?.pin.state]);
+node_modules\@livekit\components-react\src\hooks\useFocusToggle.ts:44:         
+   layoutContext?.pin.dispatch?.({
+node_modules\@livekit\components-react\src\hooks\useFocusToggle.ts:48:         
+   layoutContext?.pin.dispatch?.({
+node_modules\@livekit\components-react\src\hooks\useFocusToggle.ts:55:    
+[props, className, trackReference, inFocus, layoutContext?.pin],
+node_modules\@livekit\components-react\src\hooks\usePinnedTracks.ts:3:import 
+type { LayoutContextType } from '../context';
+node_modules\@livekit\components-react\src\hooks\usePinnedTracks.ts:4:import { 
+useEnsureLayoutContext } from '../context';
+node_modules\@livekit\components-react\src\hooks\usePinnedTracks.ts:9: * To 
+function properly, this hook must be called within a `LayoutContext`.
+node_modules\@livekit\components-react\src\hooks\usePinnedTracks.ts:16:export 
+function usePinnedTracks(layoutContext?: LayoutContextType): 
+TrackReferenceOrPlaceholder[] {
+node_modules\@livekit\components-react\src\hooks\usePinnedTracks.ts:17:  
+layoutContext = useEnsureLayoutContext(layoutContext);
+node_modules\@livekit\components-react\src\hooks\usePinnedTracks.ts:19:    if 
+(layoutContext?.pin.state !== undefined && layoutContext.pin.state.length >= 
+1) {
+node_modules\@livekit\components-react\src\hooks\usePinnedTracks.ts:20:      
+return layoutContext.pin.state;
+node_modules\@livekit\components-react\src\hooks\usePinnedTracks.ts:23:  }, 
+[layoutContext.pin.state]);
+node_modules\@livekit\components-react\src\hooks\useSettingsToggle.ts:1:import 
+{ useLayoutContext } from '../context';
+node_modules\@livekit\components-react\src\hooks\useSettingsToggle.ts:13: * 
+Depends on the `LayoutContext` to work properly.
+node_modules\@livekit\components-react\src\hooks\useSettingsToggle.ts:18:  
+const { dispatch, state } = useLayoutContext().widget;
+node_modules\@livekit\components-react\src\prefabs\AudioConference.tsx:5:import
+ { LayoutContextProvider } from '../components/layout/LayoutContextProvider';
+node_modules\@livekit\components-react\src\prefabs\AudioConference.tsx:43:    
+<LayoutContextProvider onWidgetChange={setWidgetState}>
+node_modules\@livekit\components-react\src\prefabs\AudioConference.tsx:55:    
+</LayoutContextProvider>
+node_modules\@livekit\components-react\src\prefabs\Chat.tsx:3:import { 
+useMaybeLayoutContext } from '../context';
+node_modules\@livekit\components-react\src\prefabs\Chat.tsx:58:  const 
+layoutContext = useMaybeLayoutContext();
+node_modules\@livekit\components-react\src\prefabs\Chat.tsx:77:    if 
+(!layoutContext || chatMessages.length === 0) {
+node_modules\@livekit\components-react\src\prefabs\Chat.tsx:82:      
+layoutContext.widget.state?.showChat &&
+node_modules\@livekit\components-react\src\prefabs\Chat.tsx:94:    const { 
+widget } = layoutContext;
+node_modules\@livekit\components-react\src\prefabs\Chat.tsx:98:  }, 
+[chatMessages, layoutContext?.widget]);
+node_modules\@livekit\components-react\src\prefabs\Chat.tsx:104:        
+{layoutContext && (
+node_modules\@livekit\components-react\src\prefabs\ControlBar.tsx:10:import { 
+useMaybeLayoutContext } from '../context';
+node_modules\@livekit\components-react\src\prefabs\ControlBar.tsx:78:  const 
+layoutContext = useMaybeLayoutContext();
+node_modules\@livekit\components-react\src\prefabs\ControlBar.tsx:80:    if 
+(layoutContext?.widget.state?.showChat !== undefined) {
+node_modules\@livekit\components-react\src\prefabs\ControlBar.tsx:81:      
+setIsChatOpen(layoutContext?.widget.state?.showChat);
+node_modules\@livekit\components-react\src\prefabs\ControlBar.tsx:83:  }, 
+[layoutContext?.widget.state?.showChat]);
+node_modules\@livekit\components-react\src\prefabs\VideoConference.tsx:17:  
+LayoutContextProvider,
+node_modules\@livekit\components-react\src\prefabs\VideoConference.tsx:21:impor
+t { useCreateLayoutContext } from '../context';
+node_modules\@livekit\components-react\src\prefabs\VideoConference.tsx:83:  
+const layoutContext = useCreateLayoutContext();
+node_modules\@livekit\components-react\src\prefabs\VideoConference.tsx:89:  
+const focusTrack = usePinnedTracks(layoutContext)?.[0];
+node_modules\@livekit\components-react\src\prefabs\VideoConference.tsx:99:     
+ layoutContext.pin.dispatch?.({ msg: 'set_pin', trackReference: 
+screenShareTracks[0] });
+node_modules\@livekit\components-react\src\prefabs\VideoConference.tsx:110:    
+  layoutContext.pin.dispatch?.({ msg: 'clear_pin' });
+node_modules\@livekit\components-react\src\prefabs\VideoConference.tsx:120:    
+    layoutContext.pin.dispatch?.({ msg: 'set_pin', trackReference: 
+updatedFocusTrack });
+node_modules\@livekit\components-react\src\prefabs\VideoConference.tsx:136:    
+    <LayoutContextProvider
+node_modules\@livekit\components-react\src\prefabs\VideoConference.tsx:137:    
+      value={layoutContext}
+node_modules\@livekit\components-react\src\prefabs\VideoConference.tsx:174:    
+    </LayoutContextProvider>
+
+

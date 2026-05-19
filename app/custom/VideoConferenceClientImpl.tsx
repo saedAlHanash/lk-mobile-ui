@@ -3,6 +3,7 @@
 import {
   ControlBar,
   formatChatMessageLinks,
+  LayoutContextProvider,
   ParticipantTile,
   RoomAudioRenderer,
   RoomContext,
@@ -102,9 +103,11 @@ function CustomParticipantsConference(props: {
 
       <RoomAudioRenderer />
 
-      <div className="lk-custom-bottom-bar">
-        <ControlBar controls={{ chat: false, settings: false }} />
-      </div>
+      <LayoutContextProvider>
+        <div className="lk-custom-bottom-bar">
+          <ControlBar controls={{ chat: true, settings: true }} />
+        </div>
+      </LayoutContextProvider>
     </div>
   );
 }
