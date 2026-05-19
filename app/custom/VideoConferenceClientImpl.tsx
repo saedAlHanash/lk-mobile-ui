@@ -259,6 +259,9 @@ export function VideoConferenceClientImpl(props: {
           overflow-x: auto;
           overflow-y: hidden;
           padding-bottom: 0;
+          display: flex;
+          gap: 0.25rem;
+          align-items: center;
         }
 
         @media (max-width: 700px) {
@@ -328,6 +331,37 @@ export function VideoConferenceClientImpl(props: {
 
           .lk-custom-bottom-bar {
             gap: 0.35rem;
+          }
+
+          .lk-custom-bottom-bar .lk-control-bar {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            justify-content: flex-start;
+            -webkit-overflow-scrolling: touch;
+          }
+
+          .lk-custom-bottom-bar .lk-control-bar > * {
+            flex: 0 0 auto;
+          }
+
+          .lk-control-bar {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            justify-content: flex-start;
+            -webkit-overflow-scrolling: touch;
+          }
+
+          .lk-control-bar > * {
+            flex: 0 0 auto;
+          }
+
+          .lk-layout-in-controlbar {
+            flex: 0 0 auto;
+            margin-right: 0.4rem;
           }
         }
       `}</style>
