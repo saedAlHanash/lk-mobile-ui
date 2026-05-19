@@ -1,0 +1,112 @@
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ⚠ ./[Error: ENOENT: no such file or directory, stat 'C:\Users\Lenovo\Documents\lk-ui\meet\.next\cache\webpack\server-development\3.pack.gz'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: 'C:\\Users\\Lenovo\\Documents\\lk-ui\\meet\\.next\\cache\\webpack\\server-development\\3.pack.gz'
+}
+ ⨯ unhandledRejection: [Error: ENOENT: no such file or directory, stat 'C:\Users\Lenovo\Documents\lk-ui\meet\.next\cache\webpack\server-development\3.pack.gz'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: 'C:\\Users\\Lenovo\\Documents\\lk-ui\\meet\\.next\\cache\\webpack\\server-development\\3.pack.gz'
+}
+ ⨯ unhandledRejection:  [Error: ENOENT: no such file or directory, stat 'C:\Users\Lenovo\Documents\lk-ui\meet\.next\cache\webpack\server-development\3.pack.gz'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: 'C:\\Users\\Lenovo\\Documents\\lk-ui\\meet\\.next\\cache\\webpack\\server-development\\3.pack.gz'
+}
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, stat 'C:\Users\Lenovo\Documents\lk-ui\meet\.next\cache\webpack\server-development\3.pack.gz'
+[Error: ENOENT: no such file or directory, stat 'C:\Users\Lenovo\Documents\lk-ui\meet\.next\cache\webpack\client-development\4.pack.gz'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: 'C:\\Users\\Lenovo\\Documents\\lk-ui\\meet\\.next\\cache\\webpack\\client-development\\4.pack.gz'
+}
+ ⨯ unhandledRejection: [Error: ENOENT: no such file or directory, stat 'C:\Users\Lenovo\Documents\lk-ui\meet\.next\cache\webpack\client-development\4.pack.gz'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: 'C:\\Users\\Lenovo\\Documents\\lk-ui\\meet\\.next\\cache\\webpack\\client-development\\4.pack.gz'
+}
+ ⨯ unhandledRejection:  [Error: ENOENT: no such file or directory, stat 'C:\Users\Lenovo\Documents\lk-ui\meet\.next\cache\webpack\client-development\4.pack.gz'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: 'C:\\Users\\Lenovo\\Documents\\lk-ui\\meet\\.next\\cache\\webpack\\client-development\\4.pack.gz'
+}
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOENT: no such file or directory, stat 'C:\Users\Lenovo\Documents\lk-ui\meet\.next\cache\webpack\client-development\4.pack.gz'
+'
+
+Import trace for requested module:
+./node_modules/.pnpm/@mediapipe+tasks-vision@0.10.14/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs
+./node_modules/.pnpm/@livekit+track-processors@0_4f7156071916acdac03881572ca1307e/node_modules/@livekit/track-processors/dist/index.mjs
+./lib/CameraSettings.tsx
+./lib/SettingsMenu.tsx
+./app/custom/VideoConferenceClientImpl.tsx
+
+./node_modules/.pnpm/@mediapipe+tasks-vision@0.10.14/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs
+Failed to parse source map from 'C:\Users\Lenovo\Documents\lk-ui\meet\node_modules\.pnpm\@mediapipe+tasks-vision@0.10.14\node_modules\@mediapipe\tasks-vision\vision_bundle_mjs.js.map' file: Error: ENOENT: no such file or directory, open 'C:\Users\Lenovo\Documents\lk-ui\meet\node_modules\.pnpm\@mediapipe+tasks-vision@0.10.14\node_modules\@mediapipe\tasks-vision\vision_bundle_mjs.js.map'
+
+Import trace for requested module:
+./node_modules/.pnpm/@mediapipe+tasks-vision@0.10.14/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs
+./node_modules/.pnpm/@livekit+track-processors@0_4f7156071916acdac03881572ca1307e/node_modules/@livekit/track-processors/dist/index.mjs
+./lib/CameraSettings.tsx
+./lib/SettingsMenu.tsx
+./app/custom/VideoConferenceClientImpl.tsx
+ ⚠ ./node_modules/.pnpm/@mediapipe+tasks-vision@0.10.14/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs
+Failed to parse source map from 'C:\Users\Lenovo\Documents\lk-ui\meet\node_modules\.pnpm\@mediapipe+tasks-vision@0.10.14\node_modules\@mediapipe\tasks-vision\vision_bundle_mjs.js.map' file: Error: ENOENT: no such file or directory, open 'C:\Users\Lenovo\Documents\lk-ui\meet\node_modules\.pnpm\@mediapipe+tasks-vision@0.10.14\node_modules\@mediapipe\tasks-vision\vision_bundle_mjs.js.map'
+
+Import trace for requested module:
+./node_modules/.pnpm/@mediapipe+tasks-vision@0.10.14/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs
+./node_modules/.pnpm/@livekit+track-processors@0_4f7156071916acdac03881572ca1307e/node_modules/@livekit/track-processors/dist/index.mjs
+./lib/CameraSettings.tsx
+./lib/SettingsMenu.tsx
+./app/custom/VideoConferenceClientImpl.tsx
+
+./node_modules/.pnpm/@mediapipe+tasks-vision@0.10.14/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs
+Failed to parse source map from 'C:\Users\Lenovo\Documents\lk-ui\meet\node_modules\.pnpm\@mediapipe+tasks-vision@0.10.14\node_modules\@mediapipe\tasks-vision\vision_bundle_mjs.js.map' file: Error: ENOENT: no such file or directory, open 'C:\Users\Lenovo\Documents\lk-ui\meet\node_modules\.pnpm\@mediapipe+tasks-vision@0.10.14\node_modules\@mediapipe\tasks-vision\vision_bundle_mjs.js.map'
+
+Import trace for requested module:
+./node_modules/.pnpm/@mediapipe+tasks-vision@0.10.14/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs
+./node_modules/.pnpm/@livekit+track-processors@0_4f7156071916acdac03881572ca1307e/node_modules/@livekit/track-processors/dist/index.mjs
+./lib/CameraSettings.tsx
+./lib/SettingsMenu.tsx
+./app/custom/VideoConferenceClientImpl.tsx
+Datadog Browser SDK: SDK is loaded more than once. This is unsupported and might have unexpected behavior.
+ ⚠ ./node_modules/.pnpm/@mediapipe+tasks-vision@0.10.14/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs
+Failed to parse source map from 'C:\Users\Lenovo\Documents\lk-ui\meet\node_modules\.pnpm\@mediapipe+tasks-vision@0.10.14\node_modules\@mediapipe\tasks-vision\vision_bundle_mjs.js.map' file: Error: ENOENT: no such file or directory, open 'C:\Users\Lenovo\Documents\lk-ui\meet\node_modules\.pnpm\@mediapipe+tasks-vision@0.10.14\node_modules\@mediapipe\tasks-vision\vision_bundle_mjs.js.map'
+
+Import trace for requested module:
+./node_modules/.pnpm/@mediapipe+tasks-vision@0.10.14/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs
+./node_modules/.pnpm/@livekit+track-processors@0_4f7156071916acdac03881572ca1307e/node_modules/@livekit/track-processors/dist/index.mjs
+./lib/CameraSettings.tsx
+./lib/SettingsMenu.tsx
+./app/custom/VideoConferenceClientImpl.tsx
+
+./node_modules/.pnpm/@mediapipe+tasks-vision@0.10.14/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs
+Failed to parse source map from 'C:\Users\Lenovo\Documents\lk-ui\meet\node_modules\.pnpm\@mediapipe+tasks-vision@0.10.14\node_modules\@mediapipe\tasks-vision\vision_bundle_mjs.js.map' file: Error: ENOENT: no such file or directory, open 'C:\Users\Lenovo\Documents\lk-ui\meet\node_modules\.pnpm\@mediapipe+tasks-vision@0.10.14\node_modules\@mediapipe\tasks-vision\vision_bundle_mjs.js.map'
+
+Import trace for requested module:
+./node_modules/.pnpm/@mediapipe+tasks-vision@0.10.14/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs
+./node_modules/.pnpm/@livekit+track-processors@0_4f7156071916acdac03881572ca1307e/node_modules/@livekit/track-processors/dist/index.mjs
+./lib/CameraSettings.tsx
+./lib/SettingsMenu.tsx
+./app/custom/VideoConferenceClientImpl.tsx
+ ⨯ ./public/background-images/ali-kazal-tbw_KQE3Cbg-unsplash.jpg
+Error: ENOENT: no such file or directory, open 'C:\Users\Lenovo\Documents\lk-ui\meet\public\background-images\ali-kazal-tbw_KQE3Cbg-unsplash.jpg'
+
+Import trace for requested module:
+./public/background-images/ali-kazal-tbw_KQE3Cbg-unsplash.jpg
+./lib/CameraSettings.tsx
+./lib/SettingsMenu.tsx
+./app/custom/VideoConferenceClientImpl.tsx
+ ⨯ ./public/background-images/ali-kazal-tbw_KQE3Cbg-unsplash.jpg
+Error: ENOENT: no such file or directory, open 'C:\Users\Lenovo\Documents\lk-ui\meet\public\background-images\ali-kazal-tbw_KQE3Cbg-unsplash.jpg'
+
+Import trace for requested module:
+./public/background-images/ali-kazal-tbw_KQE3Cbg-unsplash.jpg
+./lib/CameraSettings.tsx
+./lib/SettingsMenu.tsx
+./app/custom/VideoConferenceClientImpl.tsx
