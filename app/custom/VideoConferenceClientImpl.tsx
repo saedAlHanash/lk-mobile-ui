@@ -28,6 +28,7 @@ import { KeyboardShortcuts } from '@/lib/KeyboardShortcuts';
 import { SettingsMenu } from '@/lib/SettingsMenu';
 import { useSetupE2EE } from '@/lib/useSetupE2EE';
 import { useLowCPUOptimizer } from '@/lib/usePerfomanceOptimiser';
+import { RaiseHandAndModeratorManager } from '@/lib/RaiseHandAndModeratorManager';
 
 type LayoutMode = 'adaptive' | 'single-column-scroll' | 'grid-scroll';
 
@@ -105,7 +106,7 @@ function CustomParticipantsConference(props: {
 
       <LayoutContextProvider>
         <div className="lk-custom-bottom-bar">
-          <ControlBar controls={{ chat: true, settings: true }} />
+          <ControlBar controls={{ chat: true, settings: false }} />
         </div>
       </LayoutContextProvider>
     </div>
@@ -180,6 +181,7 @@ export function VideoConferenceClientImpl(props: {
     <div className={`lk-room-container lk-layout-mode-${layoutMode}`}>
       <RoomContext.Provider value={room}>
         <KeyboardShortcuts />
+        <RaiseHandAndModeratorManager />
 
         {layoutMode === 'adaptive' ? (
           <VideoConference
