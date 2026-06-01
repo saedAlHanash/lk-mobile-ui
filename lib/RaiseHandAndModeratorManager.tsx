@@ -217,6 +217,21 @@ export function RaiseHandAndModeratorManager() {
     };
   }, [room]);
 
+  // 3.5. Monitor local participant disconnection to redirect
+  useEffect(() => {
+    if (!room) return;
+
+    const handleDisconnected = () => {
+      // Direct Web Page Redirection
+      window.location.href = '/disconnected';
+    };
+
+    room.on(RoomEvent.Disconnected, handleDisconnected);
+    return () => {
+      room.off(RoomEvent.Disconnected, handleDisconnected);
+    };
+  }, [room]);
+
   // 4. Request current hand states from all connected peers when local user joins
   useEffect(() => {
     if (!room) return;
