@@ -147,7 +147,9 @@ export function RaiseHandAndModeratorManager() {
         const data = JSON.parse(text);
 
         if (data.type === 'hand-raised') {
-          const identity = participant?.identity || data.identity;
+          // If the sender is a moderator, they can change the hand state of anyone
+          const isSenderModerator = participant ? isParticipantModerator(participant) : false;
+          const identity = (isSenderModerator && data.identity) ? data.identity : (participant?.identity || data.identity);
           if (identity) {
             const wasRaised = !!raisedHands[identity];
             const isNowRaised = !!data.raised;
@@ -330,6 +332,32 @@ export function RaiseHandAndModeratorManager() {
     }
   };
 
+  // Allow moderator to lower another participant's hand
+  const lowerParticipantHand = (targetIdentity: string) => {
+    if (!room) return;
+
+    // 1. Update local state
+    setRaisedHands((prev) => ({
+      ...prev,
+      [targetIdentity]: false,
+    }));
+
+    // 2. Broadcast via Data Channel
+    try {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(
+        JSON.stringify({
+          type: 'hand-raised',
+          identity: targetIdentity,
+          raised: false,
+        }),
+      );
+      room.localParticipant.publishData(data, { reliable: true });
+    } catch (e) {
+      console.error('Failed to publish lower hand state', e);
+    }
+  };
+
   if (!room) return null;
 
   const isLocalModerator = isParticipantModerator(room.localParticipant);
@@ -403,13 +431,14 @@ export function RaiseHandAndModeratorManager() {
                   left: '8px',
                   backgroundColor: 'rgba(212, 175, 55, 0.95)', // Premium HSL tailored gold
                   color: '#111827',
-                  padding: '4px 9px',
-                  borderRadius: '6px',
-                  fontSize: '0.75rem',
-                  fontWeight: 'bold',
+                  width: '28px',
+                  height: '28px',
+                  borderRadius: '50%',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '4px',
+                  justifyContent: 'center',
+                  fontSize: '0.9rem',
+                  fontWeight: 'bold',
                   pointerEvents: 'auto',
                   boxShadow: '0 4px 8px rgba(0, 0, 0, 0.35)',
                   backdropFilter: 'blur(6px)',
@@ -418,7 +447,6 @@ export function RaiseHandAndModeratorManager() {
                 title="Room Moderator"
               >
                 <span style={{ transform: 'scale(1.1)' }}>👑</span>
-                <span>المدير</span>
               </div>
             )}
 
@@ -442,8 +470,14 @@ export function RaiseHandAndModeratorManager() {
                   pointerEvents: 'auto',
                   boxShadow: '0 4px 12px rgba(245, 158, 11, 0.45)',
                   animation: 'bounce-in 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                  cursor: isLocalModerator ? 'pointer' : 'default',
                 }}
-                title="Hand Raised"
+                title={isLocalModerator ? 'إنزال اليد' : 'Hand Raised'}
+                onClick={() => {
+                  if (isLocalModerator) {
+                    lowerParticipantHand(participant.identity);
+                  }
+                }}
               >
                 ✋
               </div>
@@ -487,17 +521,116 @@ export function RaiseHandAndModeratorManager() {
           }
         }
 
-        /* Mobile specific style for the control bar buttons */
+        /* Mobile specific style for the control bar buttons and fixed layout */
         @media (max-width: 700px) {
-          .lk-raise-hand-btn .lk-btn-label {
-            display: none !important; /* Hide labels on mobile to avoid overflow and preserve premium UI */
-          }
-          .lk-raise-hand-btn {
-            padding: 8px 12px !important;
-            border-radius: 50% !important;
-            width: 40px !important;
-            height: 40px !important;
+          .lk-control-bar,
+          .lk-custom-bottom-bar .lk-control-bar {
+            overflow-x: visible !important;
+            overflow-y: visible !important;
+            flex-wrap: nowrap !important;
             justify-content: center !important;
+            gap: 8px !important;
+            width: 100% !important;
+            padding: 4px 0 !important;
+          }
+
+          .lk-control-bar > *,
+          .lk-custom-bottom-bar .lk-control-bar > * {
+            flex: 0 1 auto !important;
+          }
+
+          /* Make buttons smaller on mobile */
+          .lk-control-bar .lk-button,
+          .lk-custom-bottom-bar .lk-control-bar .lk-button,
+          .lk-raise-hand-btn {
+            width: 38px !important;
+            height: 38px !important;
+            min-width: 38px !important;
+            min-height: 38px !important;
+            padding: 6px !important;
+            border-radius: 50% !important;
+            justify-content: center !important;
+            align-items: center !important;
+            font-size: 0.95rem !important;
+          }
+
+          /* Ensure labels are hidden on all control bar buttons on mobile */
+          .lk-control-bar .lk-button span:not([class*="icon"]),
+          .lk-control-bar .lk-button .lk-btn-label,
+          .lk-raise-hand-btn .lk-btn-label {
+            display: none !important;
+          }
+
+          /* Handle the disconnect button specifically to ensure it's circular too */
+          .lk-disconnect-btn,
+          .lk-control-bar button[class*="disconnect"] {
+            width: 38px !important;
+            height: 38px !important;
+            border-radius: 50% !important;
+            background-color: #ef4444 !important;
+            padding: 0 !important;
+          }
+
+          /* Compact layout picker select on mobile */
+          .lk-layout-picker-select {
+            min-width: 4.8rem !important;
+            max-width: 5.5rem !important;
+            padding: 4px 6px !important;
+            font-size: 0.75rem !important;
+            border-radius: 8px !important;
+            height: 34px !important;
+          }
+          
+          .lk-layout-in-controlbar {
+            margin-right: 0 !important;
+          }
+
+          /* Style the device selection menu as a beautiful bottom sheet / dialog on mobile */
+          .lk-device-menu {
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            width: 85% !important;
+            max-width: 340px !important;
+            max-height: 60vh !important;
+            overflow-y: auto !important;
+            z-index: 99999 !important;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4) !important;
+            border-radius: 16px !important;
+            background-color: #1e1e24 !important;
+            border: 1px solid rgba(255, 255, 255, 0.15) !important;
+            padding: 12px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 8px !important;
+          }
+
+          .lk-device-menu li {
+            list-style: none !important;
+            width: 100% !important;
+          }
+
+          .lk-device-menu button {
+            width: 100% !important;
+            padding: 12px 16px !important;
+            border-radius: 8px !important;
+            text-align: left !important;
+            background: rgba(255, 255, 255, 0.05) !important;
+            color: white !important;
+            border: none !important;
+            font-size: 0.95rem !important;
+            transition: background 0.2s ease !important;
+          }
+
+          .lk-device-menu button:hover,
+          .lk-device-menu button:active {
+            background: rgba(255, 255, 255, 0.15) !important;
+          }
+
+          .lk-device-menu button[aria-selected="true"] {
+            background: var(--lk-accent-bg, #0090ff) !important;
+            color: white !important;
           }
         }
       `}</style>

@@ -119,7 +119,7 @@ export function VideoConferenceClientImpl(props: {
   codec: VideoCodec | undefined;
   singlePeerConnection: boolean | undefined;
 }) {
-  const keyProvider = new ExternalE2EEKeyProvider();
+  const keyProvider = useMemo(() => new ExternalE2EEKeyProvider(), []);
   const { worker, e2eePassphrase } = useSetupE2EE();
   const e2eeEnabled = !!(e2eePassphrase && worker);
   const [layoutMode, setLayoutMode] = useState<LayoutMode>('adaptive');
@@ -144,7 +144,8 @@ export function VideoConferenceClientImpl(props: {
     };
   }, [e2eeEnabled, props.codec, keyProvider, worker, props.singlePeerConnection]);
 
-  const room = useMemo(() => new Room(roomOptions), [roomOptions]);
+  // Create room object exactly once on mount, just like in PageClientImpl.tsx
+  const room = useMemo(() => new Room(roomOptions), []);
 
   const connectOptions = useMemo((): RoomConnectOptions => {
     return {
