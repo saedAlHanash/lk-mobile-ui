@@ -127,6 +127,25 @@ export function RaiseHandAndModeratorManager() {
   const [raisedHands, setRaisedHands] = useState<{ [identity: string]: boolean }>({});
   const [tiles, setTiles] = useState<Array<{ element: HTMLElement; participant: any }>>([]);
   const [targetBar, setTargetBar] = useState<HTMLElement | null>(null);
+  const [isMoreMenuOpen, setIsMoreMenuOpen] = useState(false);
+  const [hasLayoutPicker, setHasLayoutPicker] = useState(false);
+  const [currentLayout, setCurrentLayout] = useState('adaptive');
+
+  // Monitor DOM for layout picker
+  useEffect(() => {
+    const checkLayoutPicker = () => {
+      const select = document.querySelector<HTMLSelectElement>('.lk-layout-picker select');
+      if (select) {
+        setHasLayoutPicker(true);
+        setCurrentLayout(select.value);
+      } else {
+        setHasLayoutPicker(false);
+      }
+    };
+    checkLayoutPicker();
+    const interval = window.setInterval(checkLayoutPicker, 1000);
+    return () => window.clearInterval(interval);
+  }, []);
 
   // 1. Detect `.lk-control-bar` for button portal injection
   useEffect(() => {
@@ -358,6 +377,37 @@ export function RaiseHandAndModeratorManager() {
     }
   };
 
+  const triggerLayoutChange = (mode: string) => {
+    const select = document.querySelector<HTMLSelectElement>('.lk-layout-picker select');
+    if (select) {
+      select.value = mode;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      setCurrentLayout(mode);
+    }
+  };
+
+  const cycleLayout = () => {
+    const select = document.querySelector<HTMLSelectElement>('.lk-layout-picker select');
+    if (select) {
+      const options = Array.from(select.options).map((opt) => opt.value);
+      const currentIndex = options.indexOf(select.value);
+      const nextIndex = (currentIndex + 1) % options.length;
+      const nextLayout = options[nextIndex];
+      triggerLayoutChange(nextLayout);
+    }
+  };
+
+  const triggerChat = () => {
+    const btn = document.querySelector<HTMLElement>('.lk-chat-toggle');
+    if (btn) btn.click();
+    setIsMoreMenuOpen(false);
+  };
+
+  const triggerRaiseHand = () => {
+    toggleHand();
+    setIsMoreMenuOpen(false);
+  };
+
   if (!room) return null;
 
   const isLocalModerator = isParticipantModerator(room.localParticipant);
@@ -365,9 +415,8 @@ export function RaiseHandAndModeratorManager() {
 
   return (
     <>
-      {/* 1. Portal for Control Bar Button (Only visible if the local user is NOT a moderator) */}
+      {/* 1. Portal for Control Bar Button */}
       {targetBar &&
-        !isLocalModerator &&
         createPortal(
           <button
             className={`lk-button lk-raise-hand-btn ${isLocalHandRaised ? 'active' : ''}`}
@@ -393,6 +442,35 @@ export function RaiseHandAndModeratorManager() {
             <span className="lk-btn-label">
               {isLocalHandRaised ? 'Lower Hand' : 'Raise Hand'}
             </span>
+          </button>,
+          targetBar,
+        )}
+
+      {/* 1.5. Portal for More Button on Mobile */}
+      {targetBar &&
+        createPortal(
+          <button
+            className={`lk-button lk-more-menu-btn ${isMoreMenuOpen ? 'active' : ''}`}
+            onClick={() => setIsMoreMenuOpen(!isMoreMenuOpen)}
+            style={{
+              display: 'none', // Shown only on mobile via CSS
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: isMoreMenuOpen ? 'rgba(255, 255, 255, 0.2)' : 'rgba(255, 255, 255, 0.1)',
+              color: '#ffffff',
+              border: '1px solid rgba(255, 255, 255, 0.15)',
+              borderRadius: '8px',
+              width: '40px',
+              height: '40px',
+              minWidth: '40px',
+              minHeight: '40px',
+              fontSize: '1.2rem',
+              cursor: 'pointer',
+              transition: 'all 0.25s ease',
+            }}
+            title="المزيد"
+          >
+            ⋮
           </button>,
           targetBar,
         )}
@@ -487,6 +565,195 @@ export function RaiseHandAndModeratorManager() {
         );
       })}
 
+      {/* More Options Popup Menu */}
+      {isMoreMenuOpen && (
+        <div
+          className="lk-more-menu-overlay"
+          onClick={() => setIsMoreMenuOpen(false)}
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundColor: 'rgba(0, 0, 0, 0.5)',
+            backdropFilter: 'blur(5px)',
+            zIndex: 999999,
+            display: 'flex',
+            alignItems: 'flex-end',
+            justifyContent: 'center',
+          }}
+        >
+          <div
+            className="lk-more-menu-sheet"
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              backgroundColor: '#1a1a1f',
+              borderTopLeftRadius: '24px',
+              borderTopRightRadius: '24px',
+              border: '1px solid rgba(255, 255, 255, 0.08)',
+              borderBottom: 'none',
+              width: '100%',
+              maxWidth: '480px',
+              padding: '20px 24px calc(24px + env(safe-area-inset-bottom))',
+              boxShadow: '0 -10px 40px rgba(0, 0, 0, 0.6)',
+              animation: 'slide-up 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '16px',
+            }}
+          >
+            {/* Grab handle */}
+            <div
+              style={{
+                width: '36px',
+                height: '4px',
+                backgroundColor: 'rgba(255, 255, 255, 0.15)',
+                borderRadius: '2px',
+                alignSelf: 'center',
+                marginBottom: '4px',
+              }}
+            />
+
+            <h3 style={{ margin: '0', fontSize: '1.05rem', color: '#fff', textAlign: 'center', fontWeight: 600 }}>
+              خيارات إضافية
+            </h3>
+
+            {/* Grid of options */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginTop: '8px' }}>
+              {/* Option 1: Raise Hand */}
+              <button
+                onClick={triggerRaiseHand}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  background: isLocalHandRaised ? 'rgba(245, 158, 11, 0.15)' : 'rgba(255, 255, 255, 0.03)',
+                  border: isLocalHandRaised ? '1px solid #f59e0b' : '1px solid rgba(255, 255, 255, 0.06)',
+                  borderRadius: '16px',
+                  padding: '16px 8px',
+                  color: isLocalHandRaised ? '#f59e0b' : '#fff',
+                  fontWeight: '600',
+                  fontSize: '0.85rem',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease',
+                }}
+              >
+                <img src="/images/hand.svg" alt="Raise Hand" className="more-menu-icon" />
+                <span>{isLocalHandRaised ? 'إنزال اليد' : 'رفع اليد'}</span>
+              </button>
+
+              {/* Option 2: Chat */}
+              <button
+                onClick={triggerChat}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  background: 'rgba(255, 255, 255, 0.03)',
+                  border: '1px solid rgba(255, 255, 255, 0.06)',
+                  borderRadius: '16px',
+                  padding: '16px 8px',
+                  color: '#fff',
+                  fontWeight: '600',
+                  fontSize: '0.85rem',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease',
+                }}
+              >
+                <img src="/images/chat.svg" alt="Chat" className="more-menu-icon" />
+                <span>الدردشة</span>
+              </button>
+
+              {/* Option 3: Cycle Layout (if available) */}
+              {hasLayoutPicker && (
+                <button
+                  onClick={cycleLayout}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '8px',
+                    background: 'rgba(255, 255, 255, 0.03)',
+                    border: '1px solid rgba(255, 255, 255, 0.06)',
+                    borderRadius: '16px',
+                    padding: '16px 8px',
+                    color: '#fff',
+                    fontWeight: '600',
+                    fontSize: '0.85rem',
+                    cursor: 'pointer',
+                    transition: 'all 0.2s ease',
+                  }}
+                >
+                  <img src="/images/grid.svg" alt="Layout" className="more-menu-icon" />
+                  <span>تبديل العرض</span>
+                </button>
+              )}
+            </div>
+
+            {/* Layout selector inline dropdown */}
+            {hasLayoutPicker && (
+              <div
+                style={{
+                  marginTop: '4px',
+                  padding: '14px 16px',
+                  background: 'rgba(255, 255, 255, 0.02)',
+                  borderRadius: '16px',
+                  border: '1px solid rgba(255, 255, 255, 0.04)',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', direction: 'rtl' }}>
+                  <span style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.5)', fontWeight: 500 }}>تخطيط الشاشة:</span>
+                  <select
+                    value={currentLayout}
+                    onChange={(e) => triggerLayoutChange(e.target.value)}
+                    style={{
+                      background: '#24242b',
+                      color: '#fff',
+                      border: '1px solid rgba(255, 255, 255, 0.1)',
+                      borderRadius: '10px',
+                      padding: '8px 14px',
+                      fontSize: '0.85rem',
+                      outline: 'none',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <option value="adaptive">الافتراضي (Adaptive)</option>
+                    <option value="grid-scroll">شبكة (Grid)</option>
+                    <option value="single-column-scroll">قائمة (Scroll)</option>
+                  </select>
+                </div>
+              </div>
+            )}
+
+            <button
+              onClick={() => setIsMoreMenuOpen(false)}
+              style={{
+                marginTop: '8px',
+                padding: '14px',
+                background: 'rgba(255, 255, 255, 0.06)',
+                border: 'none',
+                borderRadius: '16px',
+                color: '#fff',
+                fontWeight: '600',
+                fontSize: '0.9rem',
+                cursor: 'pointer',
+                transition: 'background 0.2s',
+              }}
+              onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)'}
+              onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(255, 255, 255, 0.06)'}
+            >
+              إغلاق
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Global CSS for animations and responsive hiding + hiding Settings Button completely */}
       <style jsx global>{`
         /* Complete Settings Button Removal Rule */
@@ -520,6 +787,14 @@ export function RaiseHandAndModeratorManager() {
             opacity: 1;
           }
         }
+        @keyframes slide-up {
+          from {
+            transform: translateY(100%);
+          }
+          to {
+            transform: translateY(0);
+          }
+        }
 
         /* Mobile specific style for the control bar buttons and fixed layout */
         @media (max-width: 700px) {
@@ -539,50 +814,46 @@ export function RaiseHandAndModeratorManager() {
             flex: 0 1 auto !important;
           }
 
-          /* Make buttons smaller on mobile */
-          .lk-control-bar .lk-button,
-          .lk-custom-bottom-bar .lk-control-bar .lk-button,
-          .lk-raise-hand-btn {
-            width: 38px !important;
-            height: 38px !important;
-            min-width: 38px !important;
-            min-height: 38px !important;
-            padding: 6px !important;
-            border-radius: 50% !important;
-            justify-content: center !important;
-            align-items: center !important;
-            font-size: 0.95rem !important;
-          }
-
-          /* Ensure labels are hidden on all control bar buttons on mobile */
-          .lk-control-bar .lk-button span:not([class*="icon"]),
-          .lk-control-bar .lk-button .lk-btn-label,
-          .lk-raise-hand-btn .lk-btn-label {
+          /* Hide Chat, Layout picker, and Raise Hand button from the main bar on mobile */
+          .lk-control-bar .lk-chat-toggle,
+          .lk-control-bar .lk-layout-in-controlbar,
+          .lk-control-bar .lk-raise-hand-btn {
             display: none !important;
           }
 
-          /* Handle the disconnect button specifically to ensure it's circular too */
-          .lk-disconnect-btn,
-          .lk-control-bar button[class*="disconnect"] {
-            width: 38px !important;
-            height: 38px !important;
-            border-radius: 50% !important;
-            background-color: #ef4444 !important;
-            padding: 0 !important;
+          /* Show the More button on mobile */
+          .lk-more-menu-btn {
+            display: flex !important;
           }
 
-          /* Compact layout picker select on mobile */
-          .lk-layout-picker-select {
-            min-width: 4.8rem !important;
-            max-width: 5.5rem !important;
-            padding: 4px 6px !important;
-            font-size: 0.75rem !important;
-            border-radius: 8px !important;
-            height: 34px !important;
+          /* Hide labels on all buttons in the control bar to save horizontal space on mobile */
+          .lk-control-bar .lk-button span:not([class*="icon"]):not([class*="svg"]),
+          .lk-control-bar .lk-button .lk-btn-label,
+          .lk-disconnect-btn span {
+            display: none !important;
           }
-          
-          .lk-layout-in-controlbar {
-            margin-right: 0 !important;
+
+          /* Keep buttons layout and padding clean, let them retain their natural rectangular shape */
+          .lk-control-bar .lk-button,
+          .lk-custom-bottom-bar .lk-control-bar .lk-button {
+            padding: 8px 10px !important;
+            height: 40px !important;
+            min-height: 40px !important;
+            font-size: 0.95rem !important;
+          }
+
+          /* Style the Disconnect button to be compact on mobile */
+          .lk-disconnect-btn,
+          .lk-control-bar button[class*="disconnect"] {
+            width: 40px !important;
+            height: 40px !important;
+            min-width: 40px !important;
+            min-height: 40px !important;
+            border-radius: 8px !important;
+            padding: 0 !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
           }
 
           /* Style the device selection menu as a beautiful bottom sheet / dialog on mobile */
@@ -627,7 +898,7 @@ export function RaiseHandAndModeratorManager() {
           .lk-device-menu button:active {
             background: rgba(255, 255, 255, 0.15) !important;
           }
-
+          .more-menu-icon { width: 28px; height: 28px; object-fit: contain; filter: brightness(0) invert(1); }
           .lk-device-menu button[aria-selected="true"] {
             background: var(--lk-accent-bg, #0090ff) !important;
             color: white !important;
