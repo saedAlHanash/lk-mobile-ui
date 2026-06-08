@@ -317,6 +317,40 @@ export function RaiseHandAndModeratorManager() {
     return () => clearInterval(interval);
   }, [room, raisedHands]);
 
+  // 6. Auto-lower local participant's hand after 5 seconds
+  useEffect(() => {
+    if (!room) return;
+    const localIdentity = room.localParticipant.identity;
+    const isHandRaised = !!raisedHands[localIdentity];
+
+    if (isHandRaised) {
+      const timer = setTimeout(() => {
+        // Lower hand locally
+        setRaisedHands((prev) => ({
+          ...prev,
+          [localIdentity]: false,
+        }));
+
+        // Broadcast lowered state to the room
+        try {
+          const encoder = new TextEncoder();
+          const data = encoder.encode(
+            JSON.stringify({
+              type: 'hand-raised',
+              identity: localIdentity,
+              raised: false,
+            }),
+          );
+          room.localParticipant.publishData(data, { reliable: true });
+        } catch (e) {
+          console.error('Failed to auto-lower hand and publish state', e);
+        }
+      }, 5000); // 5 seconds
+
+      return () => clearTimeout(timer);
+    }
+  }, [room, raisedHands]);
+
   // Toggle local user's hand raise and broadcast to room
   const toggleHand = () => {
     if (!room) return;
